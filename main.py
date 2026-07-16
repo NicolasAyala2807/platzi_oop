@@ -37,6 +37,9 @@ class Libro:
         
     def get_veces_prestado(self):
         return self.__veces_prestado
+    
+    def set_veces_prestado(self, veces_prestado):
+        self.__veces_prestado = veces_prestado
 
 "--------------------------------------------------------------------------"        
 mi_libro = Libro("Cien Años de Soledad", "Gabriel García Márquez", 1967,"asdasd",True)
