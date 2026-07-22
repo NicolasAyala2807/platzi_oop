@@ -1,3 +1,4 @@
+from abc import ABC, abstractmethod
 from typing import Protocol
 
 from exceptions import TituloInvalidoError
@@ -8,6 +9,12 @@ class SolicitanteProtocol(Protocol):
         """Método que debe implementar cualquier solicitante"""
 
 
+class UserBase(ABC):
+    @abstractmethod
+    def solicitar_libro(self):
+        pass
+
+
 class User:
     def __init__(self, nombre, cedula):
         self.nombre = nombre
@@ -15,6 +22,10 @@ class User:
 
     def solicitar_libro(self, titulo):
         return f"Solicitud de libro '{titulo}' realizada"
+
+    @property
+    def nombre_completo(self):
+        return f"{self.nombre}"
 
 
 class Estudiante(User):

@@ -1,3 +1,4 @@
+from abc import ABC, abstractmethod
 from typing import Protocol
 
 from exceptions import LibroNoDisponibleError
@@ -12,6 +13,16 @@ class LibroProtocol(Protocol):
 
     def calcular_duracion(self) -> str:
         """Metodo de calcular la duración"""
+
+
+class LibroBase(ABC):
+    @abstractmethod
+    def prestar(self):
+        pass
+
+    @abstractmethod
+    def devolver(self):
+        pass
 
 
 class Libro:
@@ -47,19 +58,26 @@ class Libro:
         else:
             return f"El libro '{self.titulo}' ya estaba en la biblioteca."
 
+    def agregar(self):
+        return f"¡Libro agregado exitosamente! \n - Título: {self.titulo} \n - Autor: {self.autor} \n - Año de publicación: {self.anio_publicacion} \n - Isbn: {self.isbn}"
+
+    @property
+    def descripcion_completa(self):
+        return f"{self.titulo} por {self.autor} ISBN: ({self.isbn})"
+
+    @property
     def popular(self):
         if self.__veces_prestado > 5:
             return f"¡{self.titulo} es un libro popular! (Prestado {self.__veces_prestado} veces)"
         else:
             return f"'{self.titulo}' aún no califica como popular. (Prestado {self.__veces_prestado} veces)"
 
-    def agregar(self):
-        return f"¡Libro agregado exitosamente! \n - Título: {self.titulo} \n - Autor: {self.autor} \n - Año de publicación: {self.anio_publicacion} \n - Isbn: {self.isbn}"
-
-    def get_veces_prestado(self):
+    @property
+    def veces_prestado(self):
         return self.__veces_prestado
 
-    def set_veces_prestado(self, veces_prestado):
+    @veces_prestado.setter
+    def veces_prestado(self, veces_prestado):
         self.__veces_prestado = veces_prestado
 
 

@@ -12,15 +12,14 @@ biblioteca.libros = data_libros
 
 print("Bienvenido a la biblioteca Platzi")
 print("Libros disponibles")
-for titulo in biblioteca.libros_disponibles():
-    print(f" - {titulo}")
+for libro in biblioteca.libros_disponibles():
+    print(f" - {libro.descripcion_completa}")
 print()
 
 
 cedula = input("Digite el número de cédula: ")
 try:
     usuario = biblioteca.buscar_usuario(cedula)
-    print(usuario.cedula, usuario.nombre)
 except UsuarioNoEncontradoError as e:
     print(e)
 

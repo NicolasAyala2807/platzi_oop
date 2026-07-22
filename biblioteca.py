@@ -8,13 +8,14 @@ class Biblioteca:
         self.usuarios = []
 
     def libros_disponibles(self):
-        libros = [libro.titulo for libro in self.libros if libro.disponible]
+        libros = [libro for libro in self.libros if libro.disponible]
 
         return set(libros)
 
     def buscar_usuario(self, cedula):
         for usuario in self.usuarios:
             if usuario.cedula == cedula:
+                print(f"{usuario.cedula}: {usuario.nombre_completo}")
                 return usuario
 
         raise UsuarioNoEncontradoError(
