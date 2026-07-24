@@ -1,13 +1,9 @@
-from biblioteca import Biblioteca
-from data import data_estudiantes, data_libros
 from exceptions import LibroNoDisponibleError, UsuarioNoEncontradoError
-from users import Profesor
+from persistencia import Persistencia
 
-biblioteca = Biblioteca("platzi")
-Profesor = Profesor("Juan", "12341")
+persistencia = Persistencia()
 
-biblioteca.usuarios = data_estudiantes
-biblioteca.libros = data_libros
+biblioteca = persistencia.cargar_datos()
 
 
 print("Bienvenido a la biblioteca Platzi")
@@ -40,3 +36,5 @@ try:
     print(f"\n {resultado_prestar}")
 except LibroNoDisponibleError as e:
     print(e)
+
+persistencia.guardar_datos(biblioteca)
