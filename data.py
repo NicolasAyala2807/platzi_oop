@@ -1,5 +1,5 @@
 from libros import LibroFisico
-from users import Estudiante
+from usuarios import Estudiante
 
 # Creación de 10 libros físicos con diferentes títulos y autores
 
